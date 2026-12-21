@@ -73,7 +73,6 @@
   <section class="card">
     <div class="status">
       <span><span id="dot" class="dot"></span><b id="estado">Cargando…</b></span>
-      <span id="fuente"></span>
       <span id="hora"></span>
       <span id="demoChip" class="chip demo" hidden>MODO PRUEBA (sorteo 2025)</span>
     </div>
@@ -96,63 +95,52 @@
   <section class="card">
     <h2>Nuestros décimos</h2>
     <table>
-      <thead><tr><th>Quién</th><th>Número</th><th class="r">Premio</th><th class="r hide-sm">Balance</th></tr></thead>
+      <thead><tr><th>Quién / desglose</th><th>Número</th><th class="r">Total décimo</th><th class="r hide-sm">Balance</th></tr></thead>
       <tbody id="tbody"></tbody>
-      <tfoot><tr><th colspan="2">TOTAL</th><th class="r" id="fTotal"></th><th class="r hide-sm" id="fBal"></th></tr></tfoot>
+      <tfoot><tr><th colspan="2">TOTAL PORRA</th><th class="r" id="fTotal"></th><th class="r hide-sm" id="fBal"></th></tr></tfoot>
     </table>
-    <p class="note">Cada décimo costó <b id="precioTxt">20 €</b>. Importes por décimo, brutos. Hacienda retiene el 20 % de lo que pase de 40.000 € por décimo.</p>
+    <p class="note">Cada décimo costó <b id="precioTxt">20 €</b>. Importes brutos por décimo, sumando todos los premios que le tocan (los premios se acumulan: p. ej. un 5º que además coincide con el reintegro cobra 6.020 €).</p>
   </section>
 
   <section class="card">
     <h2>Premios mayores</h2>
     <div class="mayores" id="mayores"></div>
+  </section>
+
+  <section class="card">
+    <h2>Todos los premios (por décimo de 20 €)</h2>
+    <table>
+      <thead><tr><th>Premio</th><th class="r hide-sm">Cuántos</th><th class="r">Por décimo</th><th class="r">Nuestros</th></tr></thead>
+      <tbody id="tablaPremios"></tbody>
+    </table>
     <p class="note" id="pedreaInfo"></p>
   </section>
 
   <section class="card">
-    <details>
-      <summary>✏️ Modo manual (si las fuentes en directo fallan)</summary>
-      <p class="note">Apunta los premios mayores según los vayan cantando (TV, radio, web oficial). Con ellos se calculan solos aproximaciones, centenas, terminaciones y reintegro. La pedrea (100 €) márcala a mano para cada número. Lo manual se combina con lo que llegue en directo y se guarda en este navegador.</p>
-      <div class="grid2">
-        <div><label>1er premio (Gordo)</label><input type="text" inputmode="numeric" maxlength="5" data-m="primero"></div>
-        <div><label>2º premio</label><input type="text" inputmode="numeric" maxlength="5" data-m="segundo"></div>
-        <div><label>3er premio</label><input type="text" inputmode="numeric" maxlength="5" data-m="tercero"></div>
-        <div><label>4º premios (2, separados por coma)</label><input type="text" inputmode="numeric" data-m="cuartos"></div>
-        <div style="grid-column: 1 / -1"><label>5º premios (8, separados por coma)</label><input type="text" inputmode="numeric" data-m="quintos"></div>
-      </div>
-      <p><b>Pedrea:</b> marca los nuestros que salgan en la pedrea</p>
-      <div class="pedrea-list" id="pedreaManual"></div>
-      <div class="row" style="margin-top:10px">
-        <button class="sec" id="btnClearManual">Borrar datos manuales</button>
-      </div>
-    </details>
-  </section>
-
-  <section class="card">
-    <details>
-      <summary>👥 Editar la lista de números</summary>
-      <p class="note">Una línea por persona: <code>Nombre número</code>. Se guarda en este navegador.</p>
-      <textarea id="listaTxt" rows="12" style="width:100%;background:#0c241b;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font-family:ui-monospace,Menlo,monospace"></textarea>
-      <div class="row" style="margin-top:8px">
-        <label>Precio por décimo (€) <input type="number" id="precio" min="1" step="1" style="width:90px"></label>
-        <button id="btnSaveLista">Guardar</button>
-        <button class="sec" id="btnResetLista">Volver a la lista original</button>
-      </div>
-    </details>
+    <h2>Fuentes en directo</h2>
+    <p class="note">Se consultan todas a la vez y se usa el dato más completo. Si la oficial falla, mandan las de respaldo.</p>
+    <table><tbody id="fuentes"></tbody></table>
   </section>
 
   <section class="card">
     <details>
       <summary>⚙️ Avanzado</summary>
       <div class="row" style="margin-top:10px">
-        <label class="row" style="gap:4px"><input type="checkbox" id="demo"> Modo prueba: usar los resultados del sorteo de 2025</label>
+        <label class="row" style="gap:4px"><input type="checkbox" id="demo"> Modo prueba: usar los premios mayores del sorteo de 2025</label>
       </div>
-      <p class="note">Fuentes, por orden: (1) servicios JSON de Loterías y Apuestas del Estado (SELAE), (2) API de El País, ambos directos y, si el navegador los bloquea, a través de proxies públicos. Registro de las últimas consultas:</p>
+      <p><b>Lista de números</b> (una línea por persona: <code>Nombre número</code>; se guarda en este navegador)</p>
+      <textarea id="listaTxt" rows="12" style="width:100%;background:#0c241b;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font-family:ui-monospace,Menlo,monospace"></textarea>
+      <div class="row" style="margin-top:8px">
+        <label>Precio por décimo (€) <input type="number" id="precio" min="1" step="1" style="width:90px"></label>
+        <button id="btnSaveLista">Guardar</button>
+        <button class="sec" id="btnResetLista">Volver a la lista original</button>
+      </div>
+      <p class="note">Registro de consultas:</p>
       <div class="log" id="log"></div>
     </details>
   </section>
 
-  <p class="note" style="text-align:center">Web hecha para pasarlo bien entre amigos, sin relación con SELAE. El único documento válido para cobrar es la <a style="color:var(--gold)" href="https://www.loteriasyapuestas.es/es/resultados/loteria-nacional" target="_blank" rel="noopener">lista oficial de Loterías y Apuestas del Estado</a>.</p>
+  <p class="note" style="text-align:center">Web hecha para pasarlo bien entre amigos, sin relación con SELAE ni con RTVE. El único documento válido para cobrar es la <a style="color:var(--gold)" href="https://www.loteriasyapuestas.es/es/resultados/loteria-nacional" target="_blank" rel="noopener">lista oficial de Loterías y Apuestas del Estado</a>.</p>
 </main>
 
 <script>
@@ -163,10 +151,10 @@ const LISTA_ORIGINAL = [
   ['Paco', '24101'], ['MCano', '57885'], ['Jose', '90636'], ['Minarreti', '88348'],
   ['Ginés', '68009'], ['Angelín', '90614'], ['Lolo', '23839'],
 ];
-const SORTEO = { fecha: '20261222', id: '1332409102', inicio: new Date('2026-12-22T09:00:00+01:00') };
+const YEAR = 2026;
+const SORTEO = { fecha: '20261222', inicio: new Date('2026-12-22T09:00:00+01:00') };
 const DEMO = { // Sorteo de Navidad 2025 (premios mayores) para probar la web
-  primero: '79432', segundo: '70048', tercero: '90693',
-  cuartos: ['25508', '78477'],
+  primero: '79432', segundo: '70048', tercero: '90693', cuartos: ['25508', '78477'],
   quintos: ['23112', '25412', '18669', '41716', '60649', '61366', '77715', '94273'],
 };
 // Premios por décimo de 20 €
@@ -175,7 +163,10 @@ const P = { primero: 400000, segundo: 125000, tercero: 50000, cuarto: 20000, qui
 const EXENTO = 40000, GRAVAMEN = 0.20, REFRESCO_MS = 30000;
 
 const SELAE = 'https://www.loteriasyapuestas.es/servicios';
+const RTVE = 'https://www.rtve.es/loterias/loteria-navidad/';
 const ELPAIS = 'https://api.elpais.com/ws/LoteriaNavidadPremiados';
+const ROBOT = ['data/resultados.json', 'https://raw.githubusercontent.com/acachon/porra-loteria-navidad/main/data/resultados.json'];
+const COMUNIDAD = 'https://raw.githubusercontent.com/pclemente/NumerosLoteriaNavidad/main/output/';
 const PROXIES = [
   (u) => u,
   (u) => 'https://corsproxy.io/?url=' + encodeURIComponent(u),
@@ -188,284 +179,363 @@ const $ = (s) => document.querySelector(s);
 const pad = (n) => { const s = String(n ?? '').replace(/\D/g, ''); return s ? s.slice(-5).padStart(5, '0') : ''; };
 const mod = (n) => ((n % 100000) + 100000) % 100000;
 const eur = (x) => (Math.round(x * 100) / 100).toLocaleString('es-ES', { minimumFractionDigits: x % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' }) + ' €';
+const nfmt = (x) => x.toLocaleString('es-ES', { useGrouping: 'always' });
 const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
 const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const logLines = [];
 function log(msg) {
   logLines.unshift(new Date().toLocaleTimeString('es-ES') + '  ' + msg);
-  logLines.length = Math.min(logLines.length, 60);
+  logLines.length = Math.min(logLines.length, 80);
   $('#log').textContent = logLines.join('\n');
 }
 
 // ================== Estado ==================
 let lista = load('porra.lista', LISTA_ORIGINAL);
 let precio = load('porra.precio', 20);
-let manual = load('porra.manual', { primero: '', segundo: '', tercero: '', cuartos: '', quintos: '', pedrea: [] });
 let demo = load('porra.demo', false);
-const live = { resultados: null, mapa: null, elpaisN: {}, fuente: '', status: null, ok: false, actualizado: null };
-let proxyBueno = { selae: null, elpais: null };
+localStorage.removeItem('porra.manual');
+const numerosPorra = () => [...new Set(lista.map((x) => pad(x[1])))];
 
-function normaliza(r = {}) {
-  const arr = (x) => (Array.isArray(x) ? x : String(x || '').split(/[,;\s]+/)).map(pad).filter(Boolean);
+// Una entrada por fuente: { nombre, ok, msg, mayores, mapa: Map(numero → € por décimo), cubre: Set|null, t }
+const FUENTES = [
+  { id: 'selae', nombre: 'Loterías y Apuestas del Estado (oficial)' },
+  { id: 'rtve', nombre: 'RTVE (directo)' },
+  { id: 'robot', nombre: 'Robot de esta web (SELAE · RTVE · El País, cada 5 min)' },
+  { id: 'comunidad', nombre: 'Copia de RTVE (proyecto NumerosLoteriaNavidad, cada 5 min)' },
+  { id: 'elpais', nombre: 'El País' },
+];
+const datos = {};
+let ultimaAct = null;
+
+const normaliza = (r = {}) => {
+  const arr = (x) => (Array.isArray(x) ? x : []).map(pad).filter(Boolean);
   return { primero: pad(r.primero) || null, segundo: pad(r.segundo) || null, tercero: pad(r.tercero) || null,
-    cuartos: arr(r.cuartos), quintos: arr(r.quintos), pedrea: arr(r.pedrea) };
-}
+    cuartos: arr(r.cuartos), quintos: arr(r.quintos) };
+};
 
-// Combina: resultados en directo + datos manuales (el directo manda si existe)
-function resultadosActuales() {
+// Premios mayores combinando todas las fuentes (por orden de prioridad)
+function mayoresActuales() {
   if (demo) return normaliza(DEMO);
-  const l = normaliza(live.resultados || {}), m = normaliza(manual);
-  const uni = (a, b) => [...new Set([...a, ...b])];
-  return {
-    primero: l.primero || m.primero, segundo: l.segundo || m.segundo, tercero: l.tercero || m.tercero,
-    cuartos: uni(l.cuartos, m.cuartos).slice(0, 2), quintos: uni(l.quintos, m.quintos).slice(0, 8),
-    pedrea: uni(l.pedrea, m.pedrea),
-  };
+  const m = normaliza();
+  for (const f of FUENTES) {
+    const d = datos[f.id]; if (!d?.ok || !d.mayores) continue;
+    const r = normaliza(d.mayores);
+    for (const k of ['primero', 'segundo', 'tercero']) if (!m[k] && r[k]) m[k] = r[k];
+    for (const k of ['cuartos', 'quintos']) if (r[k].length > m[k].length) m[k] = r[k];
+  }
+  return m;
+}
+// Mayor importe que da cualquier fuente para un número (null si ninguna lo cubre)
+function oficial(n) {
+  if (demo) return null;
+  let best = null;
+  for (const f of FUENTES) {
+    const d = datos[f.id]; if (!d?.ok || !d.mapa) continue;
+    if (d.mapa.has(n)) best = Math.max(best ?? 0, d.mapa.get(n));
+    else if (d.cubre ? d.cubre.has(n) : d.mapa.size) best = Math.max(best ?? 0, 0);
+  }
+  return best;
+}
+function mayorLista() {
+  let best = null;
+  for (const f of FUENTES) { const d = datos[f.id]; if (d?.ok && d.mapa && (!best || d.total > best.total)) best = { ...d, nombre: f.nombre }; }
+  return best;
 }
 
 // ================== Motor de premios ==================
 function calcularDecimo(numero, r) {
   const n = pad(numero), items = [];
-  const add = (c, i) => items.push({ concepto: c, importe: i });
+  const add = (c, i, k) => items.push({ concepto: c, importe: i, k });
   if (!n) return { total: 0, items };
-  if (r.primero === n) add('🥇 EL GORDO', P.primero);
-  if (r.segundo === n) add('🥈 2º premio', P.segundo);
-  if (r.tercero === n) add('🥉 3er premio', P.tercero);
-  r.cuartos.forEach((w) => w === n && add('4º premio', P.cuarto));
-  r.quintos.forEach((w) => w === n && add('5º premio', P.quinto));
-  if (r.pedrea.includes(n)) add('Pedrea', P.pedrea);
-  const aprox = (w, imp, label) => { if (w && (Number(n) === mod(Number(w) - 1) || Number(n) === mod(Number(w) + 1))) add('Aproximación al ' + label, imp); };
-  aprox(r.primero, P.aprox1, 'Gordo'); aprox(r.segundo, P.aprox2, '2º'); aprox(r.tercero, P.aprox3, '3º');
-  const centena = (w, label) => { if (w && w !== n && w.slice(0, 3) === n.slice(0, 3)) add('Centena del ' + label, P.centena); };
-  centena(r.primero, 'Gordo'); centena(r.segundo, '2º'); centena(r.tercero, '3º'); r.cuartos.forEach((w) => centena(w, '4º'));
-  const term = (w, label) => { if (w && w !== n && w.slice(3) === n.slice(3)) add('Dos últimas cifras del ' + label, P.terminacion); };
-  term(r.primero, 'Gordo'); term(r.segundo, '2º'); term(r.tercero, '3º');
-  if (r.primero && r.primero !== n && r.primero[4] === n[4]) add('Reintegro', P.reintegro);
+  if (r.primero === n) add('🥇 EL GORDO', P.primero, 'primero');
+  if (r.segundo === n) add('🥈 2º premio', P.segundo, 'segundo');
+  if (r.tercero === n) add('🥉 3er premio', P.tercero, 'tercero');
+  r.cuartos.forEach((w) => w === n && add('4º premio', P.cuarto, 'cuarto'));
+  r.quintos.forEach((w) => w === n && add('5º premio', P.quinto, 'quinto'));
+  const aprox = (w, imp, label, k) => { if (w && (Number(n) === mod(Number(w) - 1) || Number(n) === mod(Number(w) + 1))) add('Aproximación al ' + label, imp, k); };
+  aprox(r.primero, P.aprox1, 'Gordo', 'aprox1'); aprox(r.segundo, P.aprox2, '2º', 'aprox2'); aprox(r.tercero, P.aprox3, '3º', 'aprox3');
+  const centena = (w, label, k) => { if (w && w !== n && w.slice(0, 3) === n.slice(0, 3)) add('Centena del ' + label, P.centena, k); };
+  centena(r.primero, 'Gordo', 'cen1'); centena(r.segundo, '2º', 'cen2'); centena(r.tercero, '3º', 'cen3'); r.cuartos.forEach((w) => centena(w, '4º', 'cen4'));
+  const term = (w, label, k) => { if (w && w !== n && w.slice(3) === n.slice(3)) add('Dos últimas cifras del ' + label, P.terminacion, k); };
+  term(r.primero, 'Gordo', 'ter1'); term(r.segundo, '2º', 'ter2'); term(r.tercero, '3º', 'ter3');
+  if (r.primero && r.primero !== n && r.primero[4] === n[4]) add('Reintegro', P.reintegro, 'reintegro');
   return { total: items.reduce((s, i) => s + i.importe, 0), items };
 }
 
-// Premio de un número combinando el cálculo con la lista oficial (SELAE) o El País si las hay
+// Premio total de un décimo: cálculo propio + lista de premiados (que añade la pedrea)
 function comprobar(numero, r) {
-  const n = pad(numero), calc = calcularDecimo(n, r);
-  let oficial = null;
-  if (!demo && live.mapa) oficial = live.mapa.has(n) ? live.mapa.get(n) : (live.status >= 2 ? 0 : null);
-  if (!demo && oficial == null && live.elpaisN[n] != null) oficial = live.elpaisN[n];
+  const n = pad(numero), calc = calcularDecimo(n, r), of = oficial(n);
   let total = calc.total, items = calc.items;
-  if (oficial != null && oficial > calc.total) {
-    const diff = Math.round((oficial - calc.total) * 100) / 100;
-    items = [...items, { concepto: diff === 100 ? 'Pedrea' : 'Otros premios (pedrea…)', importe: diff }];
-    total = oficial;
+  if (of != null && of > calc.total) {
+    const diff = Math.round((of - calc.total) * 100) / 100;
+    items = [...items, { concepto: diff === P.pedrea ? '🎁 Pedrea' : '🎁 Pedrea / otros premios', importe: diff, k: 'pedrea' }];
+    total = of;
   }
   return { numero: n, total, items };
 }
+const neto = (bruto) => { const exento = EXENTO * (precio / 20); return bruto - Math.max(0, bruto - exento) * GRAVAMEN; };
 
-const neto = (bruto) => { const factor = precio / 20; const exento = EXENTO * factor; return bruto - Math.max(0, bruto - exento) * GRAVAMEN; };
-
-// ================== Fuentes en directo ==================
-async function fetchTexto(url, ms = 20000) {
+// ================== Acceso a las fuentes ==================
+async function fetchTexto(url, ms = 15000) {
   const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), ms);
   try {
     const res = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     return await res.text();
-  } finally { clearTimeout(t); }
+  } catch (e) { throw new Error(e.name === 'AbortError' ? 'tiempo agotado' : /fetch|network|load/i.test(e.message) ? 'no responde' : e.message); }
+  finally { clearTimeout(t); }
 }
-// Prueba directo y después cada proxy; recuerda el que funcionó
+const proxyBueno = {};
+// Prueba directo y luego cada proxy; recuerda el que funcionó
 async function viaProxies(clave, url, validar, ms) {
-  const orden = proxyBueno[clave] != null ? [proxyBueno[clave], ...PROXIES.keys()] : [...PROXIES.keys()];
-  let ultimoError;
-  for (const i of [...new Set(orden)]) {
-    try {
-      const txt = await fetchTexto(PROXIES[i](url), ms);
-      const v = validar(txt);
-      proxyBueno[clave] = i;
-      return v;
-    } catch (e) { ultimoError = e; }
+  const orden = [...new Set([proxyBueno[clave] ?? 0, ...PROXIES.keys()])];
+  let ultimo;
+  for (const i of orden) {
+    try { const v = validar(await fetchTexto(PROXIES[i](url), ms)); proxyBueno[clave] = i; return v; }
+    catch (e) { ultimo = e; }
   }
-  throw ultimoError || new Error('sin respuesta');
+  throw ultimo || new Error('sin respuesta');
 }
-
+const empezado = () => Date.now() >= SORTEO.inicio.getTime() - 35 * 60000;
 const decimoDe = (o) => (o && typeof o === 'object' ? (o.decimo ?? o.numero ?? o.resultado) : o) || null;
 
-async function cargarSelae() {
-  // 1) Datos del sorteo y premios mayores
+// 1) SELAE: servicios JSON oficiales
+async function fuenteSelae() {
   let info = null;
   for (const c of ['true', 'false']) {
     const url = `${SELAE}/buscadorSorteos?game_id=LNAC&celebrados=${c}&fechaInicioInclusiva=${SORTEO.fecha}&fechaFinInclusiva=${SORTEO.fecha}`;
     try {
       info = await viaProxies('selae', url, (t) => {
-        const j = JSON.parse(t); const arr = Array.isArray(j) ? j : [j];
-        const d = arr.find((x) => /NAVIDAD/i.test(x?.nombre || '')) || null;
+        const j = JSON.parse(t); const d = (Array.isArray(j) ? j : [j]).find((x) => /NAVIDAD/i.test(x?.nombre || ''));
         if (!d) throw new Error('sorteo no encontrado'); return d;
       });
       break;
-    } catch (e) { log('SELAE buscador (' + c + '): ' + e.message); }
+    } catch (e) { log('SELAE (' + c + '): ' + e.message); }
   }
-  if (!info) throw new Error('SELAE no responde');
+  if (!info) throw new Error('no responde');
   const lst = (x) => (Array.isArray(x) ? x.map(decimoDe).filter(Boolean) : []);
-  live.resultados = {
+  const out = { mayores: {
     primero: decimoDe(info.primerPremio), segundo: decimoDe(info.segundoPremio),
     tercero: decimoDe(Array.isArray(info.tercerosPremios) ? info.tercerosPremios[0] : info.tercerPremio),
-    cuartos: lst(info.cuartosPremios), quintos: lst(info.quintosPremios), pedrea: lst(info.extraccionesDeCincoCifras),
-  };
-  const id = info.id_sorteo || SORTEO.id;
-  log('SELAE: sorteo ' + id + ' (' + (info.estado || '?') + ')');
-  // 2) Lista completa de premiados (céntimos por décimo)
-  if (Date.now() > SORTEO.inicio.getTime() - 35 * 60000) {
-    try {
-      const j = await viaProxies('selae', `${SELAE}/premioDecimoWeb?idsorteo=${id}`, (t) => {
-        const j = JSON.parse(t); if (typeof j === 'string') throw new Error('SELAE: ' + j); return j;
-      }, 60000);
-      if (Array.isArray(j.compruebe) && j.compruebe.length) {
-        const cent = Number(j.importePorDefecto) || 2000, mapa = new Map();
-        for (const e of j.compruebe) {
-          const n = pad(e.decimo), p = Number(e.prize);
-          if (n && Number.isFinite(p)) mapa.set(n, Math.max(mapa.get(n) || 0, (p / cent) * 20));
-        }
-        live.mapa = mapa; log('SELAE: lista con ' + mapa.size + ' números premiados');
-      }
-    } catch (e) { log('SELAE lista: ' + e.message); }
+    cuartos: lst(info.cuartosPremios), quintos: lst(info.quintosPremios) } };
+  if (empezado()) {
+    const j = await viaProxies('selae', `${SELAE}/premioDecimoWeb?idsorteo=${info.id_sorteo}`, (t) => {
+      const j = JSON.parse(t); if (typeof j === 'string') throw new Error('SELAE ' + j); return j;
+    }, 45000).catch((e) => { log('SELAE lista: ' + e.message); return null; });
+    if (j && Array.isArray(j.compruebe) && j.compruebe.length) {
+      const cent = Number(j.importePorDefecto) || 2000; out.mapa = new Map();
+      for (const e of j.compruebe) { const n = pad(e.decimo), p = Number(e.prize); if (n && Number.isFinite(p)) out.mapa.set(n, Math.max(out.mapa.get(n) || 0, (p / cent) * 20)); }
+      out.total = out.mapa.size;
+    }
   }
-  live.status = /cerrado|finalizado|celebrado/i.test(info.estado || '') && live.mapa ? 2 : 1;
-  live.fuente = 'Loterías y Apuestas del Estado';
+  return out;
 }
 
-function parseElPais(t) { const i = t.indexOf('='); return JSON.parse(i >= 0 ? t.slice(i + 1) : t); }
-
-async function cargarElPais() {
-  const j = await viaProxies('elpais', ELPAIS + '?s=1&t=' + Date.now(), parseElPais);
-  const v = (k) => (j[k] != null && Number(j[k]) >= 0 ? pad(j[k]) : null);
-  const quintos = []; for (let k = 6; k <= 13; k++) if (v('numero' + k)) quintos.push(v('numero' + k));
-  live.resultados = { primero: v('numero1'), segundo: v('numero2'), tercero: v('numero3'),
-    cuartos: [v('numero4'), v('numero5')].filter(Boolean), quintos };
-  live.status = Number(j.status);
-  // Consulta por número (incluye la pedrea)
-  const nums = [...new Set(lista.map((x) => pad(x[1])))];
-  await Promise.all(nums.map(async (n) => {
+// 2) RTVE: resumen + páginas de números (sólo las que contienen nuestros números)
+async function fuenteRtve() {
+  const html = (t) => { const d = new DOMParser().parseFromString(t, 'text/html'); if (!d.querySelector('body')) throw new Error('HTML vacío'); return d; };
+  const doc = await viaProxies('rtve', RTVE, html, 20000);
+  const ol = doc.getElementById('viewLoteria' + YEAR);
+  if (!ol) throw new Error('todavía sin el sorteo ' + YEAR);
+  const spans = (cls) => [...(ol.querySelector('li.' + cls)?.querySelectorAll('span') || [])].map((s) => pad(s.textContent)).filter(Boolean);
+  const out = { mayores: { primero: spans('p1')[0], segundo: spans('p2')[0], tercero: spans('p3')[0], cuartos: spans('p4'), quintos: spans('p5') } };
+  if (!empezado()) return out;
+  const inicios = [...new Set(numerosPorra().map((n) => Math.floor(Number(n) / 5000) * 5000))];
+  const mapa = new Map(), cubre = new Set();
+  await Promise.all(inicios.map(async (ini) => {
+    const url = `${RTVE}Loteria_${String(ini).padStart(5, '0')}.shtml`;
     try {
-      const r = await viaProxies('elpais', ELPAIS + '?n=' + Number(n) + '&t=' + Date.now(), parseElPais, 12000);
-      if (!r.error || Number(r.error) === 0) live.elpaisN[n] = Number(r.premio) || 0;
-    } catch (e) { log('El País n=' + n + ': ' + e.message); }
+      const d = await viaProxies('rtve', url, html, 20000);
+      const tabla = d.getElementById('millares'); if (!tabla) throw new Error('sin tabla');
+      for (const tr of tabla.querySelectorAll('tr')) {
+        const nn = tr.querySelector('.n'), pp = tr.querySelector('.p');
+        const tds = [...tr.children].filter((c) => c.tagName === 'TD');
+        let num, imp;
+        if (nn && pp) { num = nn.textContent; imp = pp.textContent; }
+        else if (tds.length === 3) { num = tds[0].textContent; imp = tds[2].textContent; }
+        else continue;
+        num = num.replace(/\./g, '').trim(); imp = imp.replace(/[.€\s]/g, '');
+        if (/^\d+$/.test(num) && /^\d+$/.test(imp)) mapa.set(pad(num), Number(imp) / 10); // € por billete → por décimo
+      }
+      numerosPorra().forEach((n) => Math.floor(Number(n) / 5000) * 5000 === ini && cubre.add(n));
+    } catch (e) { log('RTVE ' + url.split('/').pop() + ': ' + e.message); }
   }));
-  live.fuente = 'El País (datos de SELAE)';
-  log('El País: estado ' + j.status);
+  if (cubre.size) { out.mapa = mapa; out.cubre = cubre; out.total = null; }
+  return out;
 }
 
-const ESTADOS_ELPAIS = { 0: 'El sorteo no ha comenzado', 1: 'Sorteo en curso', 2: 'Sorteo terminado (lista provisional)', 3: 'Sorteo terminado (lista provisional)', 4: 'Sorteo terminado (lista oficial)' };
+// 3) Robot de esta web (GitHub Actions): data/resultados.json
+async function fuenteRobot() {
+  const intentos = await Promise.allSettled(ROBOT.map((u) => fetchTexto(u + '?t=' + Date.now(), 10000).then(JSON.parse)));
+  const js = intentos.filter((x) => x.status === 'fulfilled' && x.value?.year === YEAR).map((x) => x.value);
+  if (!js.length) throw new Error('todavía sin datos de ' + YEAR);
+  const j = js.sort((a, b) => (b.totalPremiados || 0) - (a.totalPremiados || 0))[0];
+  const mapa = new Map(Object.entries(j.premios || {}).map(([k, v]) => [pad(k), Number(v)]));
+  return { mayores: j.mayores, mapa: mapa.size ? mapa : null, total: j.totalPremiados, extra: j.fuente + (j.actualizado ? ' · ' + new Date(j.actualizado).toLocaleTimeString('es-ES') : '') };
+}
+
+// 4) Copia de RTVE mantenida por la comunidad (JSON en GitHub, cada 5 min)
+async function fuenteComunidad() {
+  const st = JSON.parse(await fetchTexto(COMUNIDAD + 'LoteriaNavidadCurrentStatus.json?t=' + Date.now(), 10000));
+  if (Number(st.year) !== YEAR) throw new Error('año ' + st.year);
+  if (Number(st.status) < 1) throw new Error('el sorteo no ha comenzado');
+  const [nums, res] = await Promise.all([
+    fetchTexto(COMUNIDAD + 'LoteriaNavidad.json?t=' + Date.now(), 15000).then(JSON.parse),
+    fetchTexto(COMUNIDAD + 'LoteriaNavidadResumen.json?t=' + Date.now(), 10000).then(JSON.parse).catch(() => ({})),
+  ]);
+  const out = {};
+  if (Number(res.year) === YEAR) {
+    const v = (k) => (res[k] != null && Number(res[k]) >= 0 ? pad(res[k]) : null);
+    out.mayores = { primero: v('numero1'), segundo: v('numero2'), tercero: v('numero3'),
+      cuartos: [v('numero4'), v('numero5')].filter(Boolean), quintos: [6, 7, 8, 9, 10, 11, 12, 13].map((k) => v('numero' + k)).filter(Boolean) };
+  }
+  if (Number(nums.year) === YEAR) {
+    out.mapa = new Map();
+    for (const [k, v] of Object.entries(nums)) if (/^\d{1,5}$/.test(k) && Number(v) > 0) out.mapa.set(pad(k), Number(v) / 10);
+    out.total = out.mapa.size;
+  }
+  if (!out.mayores && !out.mapa) throw new Error('todavía sin datos de ' + YEAR);
+  return out;
+}
+
+// 5) El País
+const parseElPais = (t) => { const i = t.indexOf('='); return JSON.parse(i >= 0 ? t.slice(i + 1) : t); };
+async function fuenteElPais() {
+  const j = await viaProxies('elpais', ELPAIS + '?s=1', parseElPais, 12000);
+  if (j.error && Number(j.error) !== 0) throw new Error('error ' + j.error);
+  if (j.timestamp && new Date(Number(j.timestamp) * 1000).getFullYear() !== YEAR) throw new Error('datos de otro año');
+  if (Number(j.status) < 1) throw new Error('el sorteo no ha comenzado');
+  const v = (k) => (j[k] != null && Number(j[k]) >= 0 ? pad(j[k]) : null);
+  const out = { mayores: { primero: v('numero1'), segundo: v('numero2'), tercero: v('numero3'),
+    cuartos: [v('numero4'), v('numero5')].filter(Boolean), quintos: [6, 7, 8, 9, 10, 11, 12, 13].map((k) => v('numero' + k)).filter(Boolean) } };
+  const mapa = new Map(), cubre = new Set();
+  await Promise.all(numerosPorra().map(async (n) => {
+    try {
+      const r = await viaProxies('elpais', ELPAIS + '?n=' + Number(n), parseElPais, 10000);
+      if (!r.error || Number(r.error) === 0) { cubre.add(n); if (Number(r.premio) > 0) mapa.set(n, Number(r.premio)); }
+    } catch (e) { /* sin dato para este número */ }
+  }));
+  if (cubre.size) { out.mapa = mapa; out.cubre = cubre; }
+  return out;
+}
+
+const LECTORES = { selae: fuenteSelae, rtve: fuenteRtve, robot: fuenteRobot, comunidad: fuenteComunidad, elpais: fuenteElPais };
 
 let cargando = false;
 async function actualizar() {
-  if (cargando || demo) { render(); return; }
-  cargando = true; $('#btnRefresh').disabled = true; $('#estado').textContent = 'Consultando…';
-  try {
-    try { await cargarSelae(); live.ok = true; }
-    catch (e) {
-      log('SELAE falló: ' + e.message + ' → probando El País');
-      await cargarElPais(); live.ok = true;
+  if (cargando) return;
+  if (demo) { render(); return; }
+  cargando = true; $('#btnRefresh').disabled = true; $('#estado').textContent = 'Consultando las fuentes…';
+  await Promise.allSettled(FUENTES.map(async (f) => {
+    try {
+      const d = await LECTORES[f.id]();
+      const prev = datos[f.id];
+      // Nunca retroceder: si una fuente devuelve menos números que antes, se conserva lo anterior
+      if (prev?.ok && prev.mapa && d.mapa && !d.cubre && d.mapa.size < prev.mapa.size) d.mapa = prev.mapa;
+      datos[f.id] = { ...d, ok: true, t: new Date() };
+      log(f.nombre + ': OK' + (d.mapa ? ' · ' + d.mapa.size + ' números' : ''));
+    } catch (e) {
+      datos[f.id] = { ...(datos[f.id] || {}), ok: datos[f.id]?.ok && datos[f.id].mapa ? true : false, msg: e.message, error: true };
+      log(f.nombre + ': ' + e.message);
     }
-    live.actualizado = new Date();
-  } catch (e) {
-    live.ok = false; log('El País falló: ' + e.message);
-  } finally {
-    cargando = false; $('#btnRefresh').disabled = false; render();
-  }
+    render();
+  }));
+  ultimaAct = new Date();
+  cargando = false; $('#btnRefresh').disabled = false; render();
 }
 
 // ================== Interfaz ==================
 function estadoTexto(r) {
-  const ahora = Date.now();
   if (demo) return ['Resultados del sorteo de 2025 (prueba)', 'ok'];
-  if (!live.ok && !r.primero) {
-    if (ahora < SORTEO.inicio.getTime() - 30 * 60000) return ['El sorteo empieza el 22/12 a las 9:00', ''];
-    return ['Sin conexión con las fuentes en directo · usa el modo manual', ''];
-  }
-  if (live.status != null && ESTADOS_ELPAIS[live.status] && live.fuente.startsWith('El País')) return [ESTADOS_ELPAIS[live.status], live.status === 1 ? 'live' : (live.status >= 2 ? 'ok' : '')];
+  const hayDatos = r.primero || r.quintos.length || FUENTES.some((f) => datos[f.id]?.ok && datos[f.id].mapa?.size);
   const completos = r.primero && r.segundo && r.tercero && r.cuartos.length >= 2 && r.quintos.length >= 8;
-  if (completos && (live.mapa || live.status >= 2)) return ['Sorteo terminado', 'ok'];
-  if (ahora < SORTEO.inicio.getTime() && !r.primero) return ['El sorteo empieza el 22/12 a las 9:00', ''];
-  return ['🔴 Sorteo en curso', 'live'];
+  if (completos) return ['Sorteo terminado · comprobando la pedrea con la lista de premiados', 'ok'];
+  if (hayDatos) return ['🔴 Sorteo en curso', 'live'];
+  if (Date.now() < SORTEO.inicio.getTime()) return ['El sorteo empieza el 22/12 a las 9:00', ''];
+  return ['🔴 Sorteo en curso · esperando los primeros datos', 'live'];
 }
 
 function render() {
-  const r = resultadosActuales();
+  const r = mayoresActuales();
   const [txt, cls] = estadoTexto(r);
   $('#estado').textContent = txt; $('#dot').className = 'dot ' + cls;
-  $('#fuente').textContent = demo ? '' : (live.ok ? 'Fuente: ' + live.fuente : (hayManual() ? 'Fuente: datos manuales' : ''));
-  $('#hora').textContent = live.actualizado && !demo ? 'Actualizado: ' + live.actualizado.toLocaleTimeString('es-ES') : '';
+  $('#hora').textContent = ultimaAct && !demo ? 'Actualizado: ' + ultimaAct.toLocaleTimeString('es-ES') : '';
   $('#demoChip').hidden = !demo;
   $('#precioTxt').textContent = eur(precio);
 
-  // Tabla
+  // Décimos
   let total = 0, totalNeto = 0, premiados = 0;
+  const conteo = {};
   const filas = lista.map(([nombre, num]) => {
     const c = comprobar(num, r);
     total += c.total; totalNeto += neto(c.total); if (c.total > 0) premiados++;
-    const det = c.items.map((i) => `${i.concepto}: <b>${eur(i.importe)}</b>`).join(' · ');
+    c.items.forEach((i) => { conteo[i.k] = (conteo[i.k] || 0) + 1; });
+    const det = c.items.map((i) => `${i.concepto}: <b>${eur(i.importe)}</b>`).join('<br>');
     const bal = c.total - precio;
-    return `<tr class="${c.total > 0 ? 'win' : ''}"><td>${esc(nombre)}${det ? `<div class="det">${det}</div>` : ''}</td>
+    return `<tr class="${c.total > 0 ? 'win' : ''}"><td><b>${esc(nombre)}</b>${det ? `<div class="det">${det}</div>` : ''}</td>
       <td class="num">${c.numero}</td><td class="r premio">${eur(c.total)}</td>
       <td class="r hide-sm ${bal >= 0 ? 'pos' : 'neg'}">${bal >= 0 ? '+' : ''}${eur(bal)}</td></tr>`;
   });
   $('#tbody').innerHTML = filas.join('');
   const inv = precio * lista.length, bal = total - inv;
+  const signo = (x) => (x >= 0 ? '+' : '') + eur(x);
   $('#kTotal').textContent = eur(total);
   $('#kInv').textContent = eur(inv);
-  $('#kBal').textContent = (bal >= 0 ? '+' : '') + eur(bal); $('#kBal').className = 'v ' + (bal >= 0 ? 'pos' : 'neg');
+  $('#kBal').textContent = signo(bal); $('#kBal').className = 'v ' + (bal >= 0 ? 'pos' : 'neg');
   $('#kNeto').textContent = eur(totalNeto);
   $('#kPrem').textContent = premiados + ' / ' + lista.length;
   $('#fTotal').textContent = eur(total);
-  $('#fBal').textContent = (bal >= 0 ? '+' : '') + eur(bal); $('#fBal').className = 'r hide-sm ' + (bal >= 0 ? 'pos' : 'neg');
+  $('#fBal').textContent = signo(bal); $('#fBal').className = 'r hide-sm ' + (bal >= 0 ? 'pos' : 'neg');
 
   // Premios mayores
   const b = (t, n) => `<div class="bola"><div class="t">${t}</div><div class="n ${n ? '' : 'pend'}">${n || '· · · · ·'}</div></div>`;
-  const cu = [0, 1].map((i) => b('4º premio', r.cuartos[i]));
-  const qu = [...Array(8).keys()].map((i) => b('5º premio', r.quintos[i]));
-  $('#mayores').innerHTML = [b('🥇 El Gordo · 400.000 €', r.primero), b('🥈 2º · 125.000 €', r.segundo), b('🥉 3º · 50.000 €', r.tercero), ...cu, ...qu].join('');
+  $('#mayores').innerHTML = [b('🥇 El Gordo', r.primero), b('🥈 2º premio', r.segundo), b('🥉 3er premio', r.tercero),
+    ...[0, 1].map((i) => b('4º premio', r.cuartos[i])), ...[...Array(8).keys()].map((i) => b('5º premio', r.quintos[i]))].join('');
+
+  // Tabla de todos los premios
+  const filasP = [
+    ['🥇 1er premio · El Gordo', '1', P.primero, 'primero'], ['🥈 2º premio', '1', P.segundo, 'segundo'],
+    ['🥉 3er premio', '1', P.tercero, 'tercero'], ['4º premio', '2', P.cuarto, 'cuarto'], ['5º premio', '8', P.quinto, 'quinto'],
+    ['🎁 Pedrea', '1.794', P.pedrea, 'pedrea'],
+    ['Aproximaciones al Gordo (anterior y posterior)', '2', P.aprox1, 'aprox1'],
+    ['Aproximaciones al 2º', '2', P.aprox2, 'aprox2'], ['Aproximaciones al 3º', '2', P.aprox3, 'aprox3'],
+    ['Centena del Gordo', '99', P.centena, 'cen1'], ['Centena del 2º', '99', P.centena, 'cen2'],
+    ['Centena del 3º', '99', P.centena, 'cen3'], ['Centenas de los 4º', '198', P.centena, 'cen4'],
+    ['Dos últimas cifras del Gordo', '999', P.terminacion, 'ter1'], ['Dos últimas cifras del 2º', '999', P.terminacion, 'ter2'],
+    ['Dos últimas cifras del 3º', '999', P.terminacion, 'ter3'], ['Reintegro (última cifra del Gordo)', '9.999', P.reintegro, 'reintegro'],
+  ];
+  $('#tablaPremios').innerHTML = filasP.map(([t, c, imp, k]) => `<tr class="${conteo[k] ? 'win' : ''}"><td>${t}</td><td class="r hide-sm">${c}</td>
+    <td class="r">${eur(imp)}</td><td class="r premio">${conteo[k] ? conteo[k] + ' 🎉' : '—'}</td></tr>`).join('');
+  const ml = mayorLista();
   $('#pedreaInfo').textContent = demo ? 'Modo prueba: sólo premios mayores de 2025 (sin pedrea).'
-    : live.mapa ? `Lista oficial cargada: ${live.mapa.size.toLocaleString('es-ES')} números premiados (incluye la pedrea).`
-    : Object.keys(live.elpaisN).length ? 'Pedrea comprobada número a número con El País.'
-    : 'La pedrea (1.794 números de 100 €) se comprueba con la lista oficial cuando esté disponible, o márcala en el modo manual.';
-}
+    : ml ? `Pedrea y premios menores comprobados con la lista de premiados de: ${ml.nombre}${ml.total ? ' (' + nfmt(ml.total) + ' números)' : ''}.`
+    : 'Aproximaciones, centenas, terminaciones y reintegro se calculan con los premios mayores. La pedrea se comprueba en cuanto alguna fuente publique la lista de premiados.';
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const hayManual = () => ['primero', 'segundo', 'tercero', 'cuartos', 'quintos'].some((k) => String(manual[k] || '').trim()) || manual.pedrea.length;
-
-function pintarManual() {
-  document.querySelectorAll('[data-m]').forEach((el) => { el.value = manual[el.dataset.m] || ''; });
-  $('#pedreaManual').innerHTML = lista.map(([nom, num]) => {
-    const n = pad(num);
-    return `<label><input type="checkbox" value="${n}" ${manual.pedrea.includes(n) ? 'checked' : ''}> ${esc(nom)} ${n}</label>`;
+  // Fuentes
+  $('#fuentes').innerHTML = FUENTES.map((f) => {
+    const d = datos[f.id];
+    const est = demo ? '—' : !d ? '<span class="chip">consultando…</span>'
+      : d.error ? `<span class="chip" title="${esc(d.msg || '')}">⚠️ ${esc(d.msg || 'error')}</span>`
+      : `<span class="chip" style="background:#1f6b4a;color:#fff">✓ ${d.mapa ? (d.cubre ? 'comprueba nuestros números' : nfmt(d.total || d.mapa.size) + ' números') : 'premios mayores'}</span>`;
+    return `<tr><td>${f.nombre}${d?.extra ? `<div class="det">${esc(d.extra)}</div>` : ''}</td><td class="r">${est}</td></tr>`;
   }).join('');
 }
-function pintarLista() {
-  $('#listaTxt').value = lista.map(([a, b]) => a + ' ' + b).join('\n');
-  $('#precio').value = precio;
-}
 
-document.querySelectorAll('[data-m]').forEach((el) => el.addEventListener('input', () => {
-  manual[el.dataset.m] = el.value; save('porra.manual', manual); render();
-}));
-$('#pedreaManual').addEventListener('change', (e) => {
-  const v = e.target.value; manual.pedrea = manual.pedrea.filter((x) => x !== v);
-  if (e.target.checked) manual.pedrea.push(v); save('porra.manual', manual); render();
-});
-$('#btnClearManual').onclick = () => {
-  if (!confirm('¿Borrar los datos manuales?')) return;
-  manual = { primero: '', segundo: '', tercero: '', cuartos: '', quintos: '', pedrea: [] };
-  save('porra.manual', manual); pintarManual(); render();
-};
+function pintarLista() { $('#listaTxt').value = lista.map(([a, b]) => a + ' ' + b).join('\n'); $('#precio').value = precio; }
+
 $('#btnSaveLista').onclick = () => {
   const nueva = $('#listaTxt').value.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
     const m = l.match(/^(.*?)[\s.:,-]+(\d{1,5})\s*$/); return m ? [m[1].trim() || '¿?', pad(m[2])] : null;
   }).filter(Boolean);
   if (!nueva.length) return alert('No he encontrado ningún "Nombre número".');
   lista = nueva; precio = Math.max(1, Number($('#precio').value) || 20);
-  save('porra.lista', lista); save('porra.precio', precio); live.elpaisN = {};
-  pintarLista(); pintarManual(); render(); actualizar();
+  save('porra.lista', lista); save('porra.precio', precio);
+  pintarLista(); render(); actualizar();
 };
 $('#btnResetLista').onclick = () => {
   lista = LISTA_ORIGINAL; precio = 20; localStorage.removeItem('porra.lista'); localStorage.removeItem('porra.precio');
-  pintarLista(); pintarManual(); render();
+  pintarLista(); render(); actualizar();
 };
 $('#demo').checked = demo;
 $('#demo').onchange = (e) => { demo = e.target.checked; save('porra.demo', demo); render(); if (!demo) actualizar(); };
@@ -479,7 +549,7 @@ function programar() {
 $('#auto').onchange = programar;
 document.addEventListener('visibilitychange', () => { if (!document.hidden && $('#auto').checked) actualizar(); });
 
-pintarLista(); pintarManual(); render(); actualizar(); programar();
+pintarLista(); render(); actualizar(); programar();
 </script>
 </body>
 </html>
