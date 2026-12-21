@@ -39,7 +39,8 @@
   td.num { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1.15rem; letter-spacing: 2px; }
   td.r, th.r { text-align: right; }
   tr.win { background: rgba(242, 201, 76, .12); }
-  tr.win td.premio { color: var(--gold); font-weight: 800; }
+  td.premio { font-weight: 800; }
+  tr.win td.premio { color: var(--gold); }
   .det { font-size: .8rem; color: var(--muted); margin-top: 3px; }
   .det b { color: var(--ink); font-weight: 600; }
   .mayores { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
@@ -60,6 +61,7 @@
   .chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .75rem; background: var(--card2); color: var(--muted); }
   .chip.demo { background: #6b2b8a; color: #fff; }
   .pedrea-list label { display: inline-flex; gap: 4px; align-items: center; margin: 3px 10px 3px 0; color: var(--ink); }
+  details.card > summary { font-size: 1.1rem; }
   @media (max-width: 560px) { .hide-sm { display: none; } td.num { font-size: 1rem; letter-spacing: 1px; } }
 </style>
 </head>
@@ -95,11 +97,11 @@
   <section class="card">
     <h2>Nuestros décimos</h2>
     <table>
-      <thead><tr><th>Quién / desglose</th><th>Número</th><th class="r">Total décimo</th><th class="r hide-sm">Balance</th></tr></thead>
+      <thead><tr><th>Quién / desglose</th><th>Número</th><th class="r">Total décimo</th></tr></thead>
       <tbody id="tbody"></tbody>
-      <tfoot><tr><th colspan="2">TOTAL PORRA</th><th class="r" id="fTotal"></th><th class="r hide-sm" id="fBal"></th></tr></tfoot>
+      <tfoot><tr><th colspan="2">TOTAL PORRA</th><th class="r" id="fBal"></th></tr></tfoot>
     </table>
-    <p class="note">Cada décimo costó <b id="precioTxt">20 €</b>. Importes brutos por décimo, sumando todos los premios que le tocan (los premios se acumulan: p. ej. un 5º que además coincide con el reintegro cobra 6.020 €).</p>
+    <p class="note">Cada décimo costó <b id="precioTxt">20 €</b>. El total de cada décimo parte de −20 € (lo invertido) y suma todos los premios brutos que le tocan (los premios se acumulan: p. ej. un 5º que además coincide con el reintegro cobra 6.020 €).</p>
   </section>
 
   <section class="card">
@@ -107,20 +109,20 @@
     <div class="mayores" id="mayores"></div>
   </section>
 
-  <section class="card">
-    <h2>Todos los premios (por décimo de 20 €)</h2>
+  <details class="card">
+    <summary>🏆 Todos los premios (por décimo de 20 €)</summary>
     <table>
       <thead><tr><th>Premio</th><th class="r hide-sm">Cuántos</th><th class="r">Por décimo</th><th class="r">Nuestros</th></tr></thead>
       <tbody id="tablaPremios"></tbody>
     </table>
     <p class="note" id="pedreaInfo"></p>
-  </section>
+  </details>
 
-  <section class="card">
-    <h2>Fuentes en directo</h2>
+  <details class="card">
+    <summary>📡 Fuentes en directo</summary>
     <p class="note">Se consultan todas a la vez y se usa el dato más completo. Si la oficial falla, mandan las de respaldo.</p>
     <table><tbody id="fuentes"></tbody></table>
-  </section>
+  </details>
 
   <section class="card">
     <details>
@@ -474,8 +476,7 @@ function render() {
     const det = c.items.map((i) => `${i.concepto}: <b>${eur(i.importe)}</b>`).join('<br>');
     const bal = c.total - precio;
     return `<tr class="${c.total > 0 ? 'win' : ''}"><td><b>${esc(nombre)}</b>${det ? `<div class="det">${det}</div>` : ''}</td>
-      <td class="num">${c.numero}</td><td class="r premio">${eur(c.total)}</td>
-      <td class="r hide-sm ${bal >= 0 ? 'pos' : 'neg'}">${bal >= 0 ? '+' : ''}${eur(bal)}</td></tr>`;
+      <td class="num">${c.numero}</td><td class="r premio ${bal >= 0 ? 'pos' : 'neg'}">${bal > 0 ? '+' : ''}${eur(bal)}</td></tr>`;
   });
   $('#tbody').innerHTML = filas.join('');
   const inv = precio * lista.length, bal = total - inv;
@@ -485,8 +486,7 @@ function render() {
   $('#kBal').textContent = signo(bal); $('#kBal').className = 'v ' + (bal >= 0 ? 'pos' : 'neg');
   $('#kNeto').textContent = eur(totalNeto);
   $('#kPrem').textContent = premiados + ' / ' + lista.length;
-  $('#fTotal').textContent = eur(total);
-  $('#fBal').textContent = signo(bal); $('#fBal').className = 'r hide-sm ' + (bal >= 0 ? 'pos' : 'neg');
+  $('#fBal').textContent = signo(bal); $('#fBal').className = 'r ' + (bal >= 0 ? 'pos' : 'neg');
 
   // Premios mayores
   const b = (t, n) => `<div class="bola"><div class="t">${t}</div><div class="n ${n ? '' : 'pend'}">${n || '· · · · ·'}</div></div>`;
